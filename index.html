@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feria de Ciencias - Elaboración y Análisis Químico de Cristales</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Scientific blue theme for crystal chemistry project */
+            --background: #ffffff;
+            --foreground: #374151;
+            --card: #ffffff;
+            --card-foreground: #374151;
+            --primary: #3b82f6;
+            --primary-foreground: #ffffff;
+            --secondary: #6366f1;
+            --secondary-foreground: #ffffff;
+            --muted: #f9fafb;
+            --muted-foreground: #6b7280;
+            --accent: #06b6d4;
+            --accent-foreground: #374151;
+            --destructive: #ef4444;
+            --destructive-foreground: #ffffff;
+            --border: #e5e7eb;
+            --input: #e5e7eb;
+            --ring: #3b82f6;
+            --radius: 0.75rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--foreground);
+            background: linear-gradient(to bottom right, #eff6ff, #ffffff, #ecfeff);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1rem;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .logo i {
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .desktop-menu {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-button {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: rgba(55, 65, 81, 0.7);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-button:hover {
+            color: var(--primary);
+            background-color: rgba(59, 130, 246, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .nav-button.active {
+            color: white;
+            background-color: var(--primary);
+            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+        }
+
+        .mobile-menu-button {
+            display: block;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--foreground);
+            transition: all 0.2s ease;
+        }
+
+        .mobile-menu-button:hover {
+            background-color: var(--muted);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: white;
+            border-top: 1px solid var(--border);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            display: block;
+            max-height: 500px;
+        }
+
+        .mobile-nav-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0;
+            text-align: left;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: rgba(55, 65, 81, 0.7);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-nav-item:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-nav-item:hover {
+            background-color: var(--muted);
+            color: var(--foreground);
+        }
+
+        .mobile-nav-item.active {
+            color: white;
+            background-color: var(--primary);
+        }
+
+        .mobile-nav-item i {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+
+        /* Main Content */
+        main {
+            padding-top: 80px;
+        }
+
+        section {
+            padding: 5rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-header i {
+            width: 2rem;
+            height: 2rem;
+            color: var(--primary);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--foreground);
+        }
+
+        /* Hero Section */
+        #inicio {
+            padding-top: 6rem;
+            padding-bottom: 5rem;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            margin-bottom: 1rem;
+            background-color: rgba(59, 130, 246, 0.1);
+            border-radius: 9999px;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .hero-badge i {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title .primary {
+            color: var(--primary);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--muted-foreground);
+            max-width: 48rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .info-cards {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-card {
+            background-color: var(--card);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 28rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card .label {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            margin-bottom: 0.25rem;
+        }
+
+        .info-card .value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .info-card .institution {
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: var(--foreground);
+        }
+
+        .info-card .location {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            margin-top: 0.25rem;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--card);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .gradient-card {
+            background: linear-gradient(to bottom right, rgba(59, 130, 246, 0.05), rgba(6, 182, 212, 0.05));
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        .amber-card {
+            background: linear-gradient(to right, #fef3c7, #ffffff);
+            border: 2px solid #fbbf24;
+        }
+
+        .blue-card {
+            background: linear-gradient(to right, #dbeafe, #ffffff);
+            border: 2px solid #60a5fa;
+        }
+
+        .green-card {
+            background: linear-gradient(to right, #d1fae5, #ffffff);
+            border: 2px solid #34d399;
+        }
+
+        .gray-card {
+            background: linear-gradient(to right, #f3f4f6, #ffffff);
+            border: 2px solid #d1d5db;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Objectives */
+        .objective-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .objective-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+            background-color: rgba(59, 130, 246, 0.1);
+            border-radius: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .objective-icon i {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: var(--primary);
+        }
+
+        .objective-content h3 {
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: var(--foreground);
+            margin-bottom: 0.5rem;
+        }
+
+        .objective-content p {
+            color: var(--muted-foreground);
+            line-height: 1.625;
+        }
+
+        /* Compound Cards */
+        .compound-card {
+            margin-bottom: 2rem;
+        }
+
+        .compound-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .compound-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .amber-icon {
+            background-color: #fef3c7;
+        }
+
+        .amber-icon i {
+            color: #d97706;
+        }
+
+        .blue-icon {
+            background-color: #dbeafe;
+        }
+
+        .blue-icon i {
+            color: #2563eb;
+        }
+
+        .green-icon {
+            background-color: #d1fae5;
+        }
+
+        .green-icon i {
+            color: #059669;
+        }
+
+        .gray-icon {
+            background-color: #f3f4f6;
+        }
+
+        .gray-icon i {
+            color: #6b7280;
+        }
+
+        .compound-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--foreground);
+        }
+
+        .compound-details {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .detail-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-1px);
+        }
+
+        .detail-card .label {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-card .value {
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: var(--foreground);
+        }
+
+        /* Methodology */
+        .method-steps {
+            margin-bottom: 1.5rem;
+        }
+
+        .step {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            font-size: 0.875rem;
+            font-weight: bold;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .amber-step {
+            background-color: #f59e0b;
+        }
+
+        .blue-step {
+            background-color: #3b82f6;
+        }
+
+        .green-step {
+            background-color: #10b981;
+        }
+
+        .gray-step {
+            background-color: #6b7280;
+        }
+
+        .step-text {
+            color: var(--muted-foreground);
+            line-height: 1.625;
+        }
+
+        .method-footer {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .method-info {
+            padding: 1rem;
+            background-color: white;
+            border-radius: 0.75rem;
+            border: 2px solid;
+            transition: transform 0.2s ease;
+        }
+
+        .method-info:hover {
+            transform: translateY(-1px);
+        }
+
+        .amber-border {
+            border-color: #fbbf24;
+        }
+
+        .blue-border {
+            border-color: #60a5fa;
+        }
+
+        .green-border {
+            border-color: #34d399;
+        }
+
+        .gray-border {
+            border-color: #d1d5db;
+        }
+
+        /* Results Table */
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--card);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+        }
+
+        .results-table th {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .results-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .results-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .results-table tr:hover {
+            background-color: var(--muted);
+        }
+
+        /* Photo Gallery */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .photo-placeholder {
+            aspect-ratio: 1;
+            background: linear-gradient(to bottom right, rgba(59, 130, 246, 0.1), rgba(6, 182, 212, 0.1));
+            border: 2px dashed rgba(59, 130, 246, 0.3);
+            border-radius: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .photo-placeholder:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            background: linear-gradient(to bottom right, rgba(59, 130, 246, 0.15), rgba(6, 182, 212, 0.15));
+        }
+
+        .photo-placeholder i {
+            width: 3rem;
+            height: 3rem;
+            color: rgba(59, 130, 246, 0.5);
+            margin-bottom: 0.5rem;
+        }
+
+        .photo-placeholder .label {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+        }
+
+        /* Analysis */
+        .analysis-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .analysis-section h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--foreground);
+            margin-bottom: 1rem;
+        }
+
+        .analysis-section p {
+            color: var(--muted-foreground);
+            line-height: 1.625;
+            margin-bottom: 1rem;
+        }
+
+        .analysis-section strong {
+            color: var(--foreground);
+        }
+
+        .factor-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        .factor-item {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .factor-check {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            background-color: rgba(59, 130, 246, 0.2);
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+        }
+
+        .factor-check span {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .factor-x {
+            background-color: rgba(239, 68, 68, 0.2);
+        }
+
+        .factor-x span {
+            color: var(--destructive);
+        }
+
+        /* Conclusions */
+        .conclusion-card {
+            margin-bottom: 1.5rem;
+        }
+
+        .conclusion-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .conclusion-header i {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: var(--primary);
+        }
+
+        .conclusion-header h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--foreground);
+        }
+
+        .conclusion-content {
+            color: var(--muted-foreground);
+            line-height: 1.625;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 1rem;
+            background: linear-gradient(to right, rgba(59, 130, 246, 0.1), rgba(6, 182, 212, 0.1));
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo i {
+            width: 2rem;
+            height: 2rem;
+            color: var(--primary);
+        }
+
+        .footer-logo span {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .footer-title {
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-subtitle {
+            color: var(--muted-foreground);
+            margin-bottom: 1rem;
+        }
+
+        .footer-copyright {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            margin-top: 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .mobile-menu-button {
+                display: none;
+            }
+
+            .desktop-menu {
+                display: flex;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .compound-details {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .method-footer {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .factor-list {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero-title {
+                font-size: 4rem;
+            }
+
+            .info-cards {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-title {
+                font-size: 5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-atom"></i>
+                    <span>Cristales</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="desktop-menu">
+                    <a href="#inicio" class="nav-button">Inicio</a>
+                    <a href="#introduccion" class="nav-button">Introducción</a>
+                    <a href="#objetivos" class="nav-button">Objetivos</a>
+                    <a href="#marco-teorico" class="nav-button">Marco Teórico</a>
+                    <a href="#materiales" class="nav-button">Materiales</a>
+                    <a href="#metodologia" class="nav-button">Metodología</a>
+                    <a href="#resultados" class="nav-button">Resultados</a>
+                    <a href="#analisis" class="nav-button">Análisis</a>
+                    <a href="#conclusiones" class="nav-button">Conclusiones</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-button" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars" id="menu-icon"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="mobile-menu" id="mobile-menu">
+                <a href="#inicio" class="mobile-nav-item" onclick="scrollToSection('inicio')">
+                    <i class="fas fa-beaker"></i>
+                    <span>Inicio</span>
+                </a>
+                <a href="#introduccion" class="mobile-nav-item" onclick="scrollToSection('introduccion')">
+                    <i class="fas fa-book-open"></i>
+                    <span>Introducción</span>
+                </a>
+                <a href="#objetivos" class="mobile-nav-item" onclick="scrollToSection('objetivos')">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Objetivos</span>
+                </a>
+                <a href="#marco-teorico" class="mobile-nav-item" onclick="scrollToSection('marco-teorico')">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Marco Teórico</span>
+                </a>
+                <a href="#materiales" class="mobile-nav-item" onclick="scrollToSection('materiales')">
+                    <i class="fas fa-vial"></i>
+                    <span>Materiales</span>
+                </a>
+                <a href="#metodologia" class="mobile-nav-item" onclick="scrollToSection('metodologia')">
+                    <i class="fas fa-flask"></i>
+                    <span>Metodología</span>
+                </a>
+                <a href="#resultados" class="mobile-nav-item" onclick="scrollToSection('resultados')">
+                    <i class="fas fa-file-text"></i>
+                    <span>Resultados</span>
+                </a>
+                <a href="#analisis" class="mobile-nav-item" onclick="scrollToSection('analisis')">
+                    <i class="fas fa-microscope"></i>
+                    <span>Análisis</span>
+                </a>
+                <a href="#conclusiones" class="mobile-nav-item" onclick="scrollToSection('conclusiones')">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Conclusiones</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="inicio">
+            <div class="animate-fade-in-up">
+                <div class="hero-badge">
+                    <i class="fas fa-atom"></i>
+                    <span>Feria de Ciencias 2025</span>
+                </div>
+
+                <h1 class="hero-title">
+                    <span class="primary">Elaboración y Análisis</span>
+                    <br>
+                    Químico de Cristales
+                </h1>
+
+                <p class="hero-subtitle">
+                    Compuestos inorgánicos, análisis de soluciones y formación de cristales
+                </p>
+
+                <div class="info-cards">
+                    <div class="info-card">
+                        <p class="label">Curso</p>
+                        <p class="value" style="font-size: 1.2rem;">5° Año</p>
+                    </div>
+                    <div class="info-card">
+                        <p class="label">Institución</p>
+                        <p class="institution">Centro Educativo Franciscano</p>
+                        <p class="institution">'Inmaculada Concepción'</p>
+                        <p class="location">Paso del Rey</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Introduction Section -->
+        <section id="introduccion">
+            <div class="section-header">
+                <i class="fas fa-book-open"></i>
+                <h2 class="section-title">Introducción</h2>
+            </div>
+
+            <div class="grid-2">
+                <div class="card gradient-card">
+                    <h3 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem;">¿Qué es un cristal?</h3>
+                    <p style="color: var(--muted-foreground); line-height: 1.625; margin-bottom: 1rem;">
+                        Un cristal es un sólido homogéneo que presenta una estructura interna ordenada de sus partículas
+                        (átomos, moléculas o iones) en patrones geométricos tridimensionales repetitivos. Esta disposición
+                        regular se refleja en su forma externa, exhibiendo caras planas, aristas y vértices definidos.
+                    </p>
+                    <p style="color: var(--muted-foreground); line-height: 1.625;">
+                        Los cristales se forman cuando las sustancias pasan del estado líquido al sólido de manera lenta y
+                        controlada, permitiendo que las partículas se organicen en la estructura más estable energéticamente.
+                    </p>
+                </div>
+
+                <div class="card gradient-card">
+                    <h3 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem;">Importancia en la química</h3>
+                    <div style="space-y: 1rem;">
+                        <div style="display: flex; gap: 0.75rem; margin-bottom: 0.75rem;">
+                            <i class="fas fa-chevron-right" style="color: var(--primary); margin-top: 0.25rem;"></i>
+                            <p style="color: var(--muted-foreground); line-height: 1.625;">
+                                Los cristales permiten estudiar propiedades fundamentales de la materia y su comportamiento a nivel
+                                molecular.
+                            </p>
+                        </div>
+                        <div style="display: flex; gap: 0.75rem; margin-bottom: 0.75rem;">
+                            <i class="fas fa-chevron-right" style="color: var(--primary); margin-top: 0.25rem;"></i>
+                            <p style="color: var(--muted-foreground); line-height: 1.625;">
+                                En la vida cotidiana, los encontramos en la sal de mesa, el azúcar, metales, minerales y
+                                medicamentos.
+                            </p>
+                        </div>
+                        <div style="display: flex; gap: 0.75rem;">
+                            <i class="fas fa-chevron-right" style="color: var(--primary); margin-top: 0.25rem;"></i>
+                            <p style="color: var(--muted-foreground); line-height: 1.625;">
+                                Son esenciales en industrias farmacéutica, electrónica, joyería y construcción.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 0.75rem;">Objetivo del Trabajo</h3>
+                <p style="color: var(--muted-foreground); line-height: 1.625;">
+                    Este proyecto tiene como finalidad explorar el fascinante mundo de la cristalización, comprendiendo las
+                    propiedades físicas y químicas de diversos compuestos inorgánicos, aplicando conceptos de concentración de
+                    soluciones y desarrollando habilidades experimentales en el laboratorio. A través de la elaboración de
+                    cristales de azúcar, sulfato cúprico, sulfato ferroso y cloruro de potasio, investigaremos cómo variables
+                    como la temperatura, concentración y tiempo influyen en la formación y características de los cristales.
+                </p>
+            </div>
+        </section>
+
+        <!-- Objectives Section -->
+        <section id="objetivos" style="background: linear-gradient(to bottom right, rgba(59, 130, 246, 0.05), transparent);">
+            <div class="section-header">
+                <i class="fas fa-bullseye"></i>
+                <h2 class="section-title">Objetivos</h2>
+            </div>
+
+            <div class="grid-4">
+                <div class="card">
+                    <div class="objective-card">
+                        <div class="objective-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <div class="objective-content">
+                            <h3>Comprender propiedades</h3>
+                            <p>Comprender las propiedades físicas y químicas de compuestos cristalinos inorgánicos comunes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="objective-card">
+                        <div class="objective-icon">
+                            <i class="fas fa-beaker"></i>
+                        </div>
+                        <div class="objective-content">
+                            <h3>Relacionar usos cotidianos</h3>
+                            <p>Relacionar los usos cotidianos de estos compuestos con su estructura y propiedades químicas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="objective-card">
+                        <div class="objective-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <div class="objective-content">
+                            <h3>Aplicar conceptos</h3>
+                            <p>Aplicar conceptos de molaridad, solubilidad y sobresaturación en la preparación de soluciones.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="objective-card">
+                        <div class="objective-icon">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <div class="objective-content">
+                            <h3>Desarrollar habilidades</h3>
+                            <p>Desarrollar habilidades experimentales en la elaboración, observación y análisis de cristales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Theoretical Framework Section -->
+        <section id="marco-teorico">
+            <div class="section-header">
+                <i class="fas fa-graduation-cap"></i>
+                <h2 class="section-title">Marco Teórico</h2>
+            </div>
+
+            <!-- Sugar Crystal -->
+            <div class="compound-card">
+                <div class="card amber-card">
+                    <div class="compound-header">
+                        <div class="compound-icon amber-icon">
+                            <i class="fas fa-beaker"></i>
+                        </div>
+                        <h3 class="compound-title">Cristal de Azúcar (Sacarosa)</h3>
+                    </div>
+
+                    <div class="compound-details">
+                        <div class="detail-card">
+                            <p class="label">Fórmula química</p>
+                            <p class="value">C₁₂H₂₂O₁₁</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Solubilidad (25°C)</p>
+                            <p class="value">211 g/100 mL agua</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Estructura</p>
+                            <p class="value">Covalente molecular</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Color y forma</p>
+                            <p class="value">Incoloro, cristales monoclínicos</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Conductividad</p>
+                            <p class="value">No conductor</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Usos cotidianos</p>
+                            <p class="value">Alimentación, conservación, repostería</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copper Sulfate Crystal -->
+            <div class="compound-card">
+                <div class="card blue-card">
+                    <div class="compound-header">
+                        <div class="compound-icon blue-icon">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <h3 class="compound-title">Cristal de Sulfato Cúprico</h3>
+                    </div>
+
+                    <div class="compound-details">
+                        <div class="detail-card">
+                            <p class="label">Fórmula química</p>
+                            <p class="value">CuSO₄·5H₂O</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Solubilidad (25°C)</p>
+                            <p class="value">32 g/100 mL agua</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Estructura</p>
+                            <p class="value">Iónica</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Color y forma</p>
+                            <p class="value">Azul intenso, cristales triclínicos</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Conductividad</p>
+                            <p class="value">Conductor en solución</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Usos cotidianos</p>
+                            <p class="value">Fungicida, pigmento, galvanoplastia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ferrous Sulfate Crystal -->
+            <div class="compound-card">
+                <div class="card green-card">
+                    <div class="compound-header">
+                        <div class="compound-icon green-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h3 class="compound-title">Cristal de Sulfato Ferroso</h3>
+                    </div>
+
+                    <div class="compound-details">
+                        <div class="detail-card">
+                            <p class="label">Fórmula química</p>
+                            <p class="value">FeSO₄·7H₂O</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Solubilidad (25°C)</p>
+                            <p class="value">26.6 g/100 mL agua</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Estructura</p>
+                            <p class="value">Iónica</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Color y forma</p>
+                            <p class="value">Verde azulado, cristales monoclínicos</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Conductividad</p>
+                            <p class="value">Conductor en solución</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Usos cotidianos</p>
+                            <p class="value">Suplemento de hierro, tratamiento de agua</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Potassium Chloride Crystal -->
+            <div class="compound-card">
+                <div class="card gray-card">
+                    <div class="compound-header">
+                        <div class="compound-icon gray-icon">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <h3 class="compound-title">Cristal de Cloruro de Potasio</h3>
+                    </div>
+
+                    <div class="compound-details">
+                        <div class="detail-card">
+                            <p class="label">Fórmula química</p>
+                            <p class="value">KCl</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Solubilidad (25°C)</p>
+                            <p class="value">35.5 g/100 mL agua</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Estructura</p>
+                            <p class="value">Iónica cúbica</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Color y forma</p>
+                            <p class="value">Incoloro, cristales cúbicos</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Conductividad</p>
+                            <p class="value">Conductor en solución</p>
+                        </div>
+                        <div class="detail-card">
+                            <p class="label">Usos cotidianos</p>
+                            <p class="value">Fertilizante, suplemento, sustituto sal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Theoretical Concepts -->
+            <div class="card gradient-card" style="margin-top: 2rem;">
+                <h3 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1.5rem;">Conceptos Teóricos Esenciales</h3>
+
+                <div class="grid-2">
+                    <div class="card" style="background: white;">
+                        <h4 style="font-size: 1.125rem; font-weight: bold; color: var(--primary); margin-bottom: 0.75rem;">Solubilidad</h4>
+                        <p style="color: var(--muted-foreground); line-height: 1.625;">
+                            Es la cantidad máxima de soluto que puede disolverse en una cantidad determinada de disolvente a una
+                            temperatura específica. Se expresa generalmente en gramos de soluto por 100 mL de disolvente.
+                        </p>
+                    </div>
+
+                    <div class="card" style="background: white;">
+                        <h4 style="font-size: 1.125rem; font-weight: bold; color: var(--primary); margin-bottom: 0.75rem;">Molaridad (M)</h4>
+                        <p style="color: var(--muted-foreground); line-height: 1.625;">
+                            Concentración expresada en moles de soluto por litro de solución. Fórmula: M = n/V, donde n son los
+                            moles y V el volumen en litros.
+                        </p>
+                    </div>
+
+                    <div class="card" style="background: white;">
+                        <h4 style="font-size: 1.125rem; font-weight: bold; color: var(--primary); margin-bottom: 0.75rem;">Solución Saturada</h4>
+                        <p style="color: var(--muted-foreground); line-height: 1.625;">
+                            Solución que contiene la máxima cantidad de soluto disuelto en equilibrio con el soluto no disuelto a
+                            una temperatura dada.
+                        </p>
+                    </div>
+
+                    <div class="card" style="background: white;">
+                        <h4 style="font-size: 1.125rem; font-weight: bold; color: var(--primary); margin-bottom: 0.75rem;">Solución Sobresaturada</h4>
+                        <p style="color: var(--muted-foreground); line-height: 1.625;">
+                            Solución que contiene más soluto disuelto del que normalmente puede disolverse a esa temperatura. Es
+                            inestable y tiende a precipitar cristales.
+                        </p>
+                    </div>
+
+                    <div class="card" style="background: white;">
+                        <h4 style="font-size: 1.125rem; font-weight: bold; color: var(--primary); margin-bottom: 0.75rem;">Cristalización</h4>
+                        <p style="color: var(--muted-foreground); line-height: 1.625;">
+                            Proceso mediante el cual un sólido forma una estructura cristalina a partir de una solución, fundido o
+                            vapor. Requiere condiciones específicas de temperatura y concentración.
+                        </p>
+                    </div>
+
+                    <div class="card" style="background: white;">
+                        <h4 style="font-size: 1.125rem; font-weight: bold; color: var(--primary); margin-bottom: 0.75rem;">Factores que afectan el tamaño</h4>
+                        <p style="color: var(--muted-foreground); line-height: 1.625;">
+                            La velocidad de enfriamiento, concentración de la solución, presencia de impurezas y agitación
+                            influyen en el tamaño y calidad de los cristales formados.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materials Section -->
+        <section id="materiales" style="background: linear-gradient(to bottom right, rgba(6, 182, 212, 0.05), transparent);">
+            <div class="section-header">
+                <i class="fas fa-vial"></i>
+                <h2 class="section-title">Materiales y Reactivos</h2>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-flask" style="color: var(--primary);"></i>
+                        Materiales de laboratorio
+                    </h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; background: var(--muted); border-radius: 0.5rem;">
+                            <div style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--primary);"></div>
+                            <span style="font-size: 0.875rem;">Agua destilada</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; background: var(--muted); border-radius: 0.5rem;">
+                            <div style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--primary);"></div>
+                            <span style="font-size: 0.875rem;">Pava eléctrica</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; background: var(--muted); border-radius: 0.5rem;">
+                            <div style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--primary);"></div>
+                            <span style="font-size: 0.875rem;">Pincita de depilar</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; background: var(--muted); border-radius: 0.5rem;">
+                            <div style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--primary);"></div>
+                            <span style="font-size: 0.875rem;">Frascos de vidrio</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; background: var(--muted); border-radius: 0.5rem;">
+                            <div style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--primary);"></div>
+                            <span style="font-size: 0.875rem;">Cucharas</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; background: var(--muted); border-radius: 0.5rem;">
+                            <div style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--primary);"></div>
+                            <span style="font-size: 0.875rem;">Palitos de madera</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; background: var(--muted); border-radius: 0.5rem;">
+                            <div style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--primary);"></div>
+                            <span style="font-size: 0.875rem;">Hilo</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; background: var(--muted); border-radius: 0.5rem;">
+                            <div style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--primary);"></div>
+                            <span style="font-size: 0.875rem;">Balanza</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; background: var(--muted); border-radius: 0.5rem;">
+                            <div style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--primary);"></div>
+                            <span style="font-size: 0.875rem;">Guantes</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; background: var(--muted); border-radius: 0.5rem;">
+                            <div style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--primary);"></div>
+                            <span style="font-size: 0.875rem;">Trapos de limpieza</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card gradient-card">
+                    <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-beaker" style="color: var(--primary);"></i>
+                        Reactivos químicos
+                    </h3>
+                    <div style="space-y: 1rem;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: white; border-radius: 0.5rem;">
+                            <span style="font-weight: 500;">Azúcar (Sacarosa)</span>
+                            <span style="font-size: 0.875rem; color: var(--primary); font-family: monospace;">C₁₂H₂₂O₁₁</span>
+                        </div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: white; border-radius: 0.5rem;">
+                            <span style="font-weight: 500;">Sulfato cúprico</span>
+                            <span style="font-size: 0.875rem; color: var(--primary); font-family: monospace;">CuSO₄·5H₂O</span>
+                        </div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: white; border-radius: 0.5rem;">
+                            <span style="font-weight: 500;">Sulfato ferroso</span>
+                            <span style="font-size: 0.875rem; color: var(--primary); font-family: monospace;">FeSO₄·7H₂O</span>
+                        </div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: white; border-radius: 0.5rem;">
+                            <span style="font-weight: 500;">Cloruro de potasio</span>
+                            <span style="font-size: 0.875rem; color: var(--primary); font-family: monospace;">KCl</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Methodology Section -->
+        <section id="metodologia">
+            <div class="section-header">
+                <i class="fas fa-flask"></i>
+                <h2 class="section-title">Metodología Experimental</h2>
+            </div>
+
+            <div style="space-y: 2rem;">
+                <!-- Sugar -->
+                <div class="card amber-card">
+                    <h3 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1.5rem;">🍬 Cristal de Azúcar (Sacarosa)</h3>
+
+                    <div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(254, 243, 199, 0.5); border-radius: 0.75rem;">
+                        <h4 style="font-weight: bold; margin-bottom: 0.75rem;">Materiales específicos:</h4>
+                        <p style="color: var(--muted-foreground);">
+                            Agua destilada, azúcar, pava eléctrica, frasco de vidrio, palito de madera, hilo, balanza
+                        </p>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <h4 style="font-weight: bold; margin-bottom: 1rem;">Procedimiento:</h4>
+                        <div class="method-steps">
+                            <div class="step">
+                                <span class="step-number amber-step">1</span>
+                                <span class="step-text">Pesar la cantidad de azúcar necesaria (cantidad a completar: ___ gramos)</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number amber-step">2</span>
+                                <span class="step-text">Calentar agua destilada (volumen a completar: ___ mL) en la pava eléctrica hasta alcanzar 80-90°C</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number amber-step">3</span>
+                                <span class="step-text">Agregar el azúcar gradualmente al agua caliente, disolviendo completamente mientras se agita</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number amber-step">4</span>
+                                <span class="step-text">Continuar agregando azúcar hasta obtener una solución sobresaturada</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number amber-step">5</span>
+                                <span class="step-text">Verter la solución en el frasco de vidrio limpio</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number amber-step">6</span>
+                                <span class="step-text">Atar un hilo al palito de madera y sumergir el hilo en la solución</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number amber-step">7</span>
+                                <span class="step-text">Colocar el palito sobre la boca del frasco, asegurándose de que el hilo cuelgue en el centro</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number amber-step">8</span>
+                                <span class="step-text">Dejar reposar sin perturbar en un lugar fresco y sin vibraciones</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="method-footer">
+                        <div class="method-info amber-border">
+                            <p style="font-size: 0.875rem; font-weight: 500; color: var(--muted-foreground); margin-bottom: 0.25rem;">Tiempo estimado de cristalización</p>
+                            <p style="font-size: 1.125rem; font-weight: bold; color: var(--foreground);">7-14 días</p>
+                        </div>
+                        <div class="method-info amber-border">
+                            <p style="font-size: 0.875rem; font-weight: 500; color: var(--muted-foreground); margin-bottom: 0.25rem;">Precauciones</p>
+                            <p style="font-size: 0.875rem; color: var(--foreground);">
+                                Evitar contacto con agua muy caliente. No perturbar durante la cristalización.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Copper Sulfate -->
+                <div class="card blue-card">
+                    <h3 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1.5rem;">💎 Cristal de Sulfato Cúprico</h3>
+
+                    <div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(219, 234, 254, 0.5); border-radius: 0.75rem;">
+                        <h4 style="font-weight: bold; margin-bottom: 0.75rem;">Materiales específicos:</h4>
+                        <p style="color: var(--muted-foreground);">
+                            Agua destilada, sulfato cúprico pentahidratado, pava eléctrica, frasco de vidrio, palito de madera,
+                            hilo, balanza, guantes
+                        </p>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <h4 style="font-weight: bold; margin-bottom: 1rem;">Procedimiento:</h4>
+                        <div class="method-steps">
+                            <div class="step">
+                                <span class="step-number blue-step">1</span>
+                                <span class="step-text">Usar guantes durante todo el procedimiento. Pesar el sulfato cúprico (cantidad a completar: ___ gramos)</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number blue-step">2</span>
+                                <span class="step-text">Calentar agua destilada (volumen a completar: ___ mL) hasta 60-70°C</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number blue-step">3</span>
+                                <span class="step-text">Disolver gradualmente el sulfato cúprico en el agua caliente con agitación constante</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number blue-step">4</span>
+                                <span class="step-text">Agregar más soluto hasta lograr una solución sobresaturada (observar color azul intenso)</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number blue-step">5</span>
+                                <span class="step-text">Filtrar la solución si presenta impurezas</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number blue-step">6</span>
+                                <span class="step-text">Verter cuidadosamente en el frasco de vidrio</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number blue-step">7</span>
+                                <span class="step-text">Preparar el hilo con un pequeño cristal semilla o dejarlo suspendido</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number blue-step">8</span>
+                                <span class="step-text">Colocar el frasco en un lugar con temperatura estable y sin luz directa</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="method-footer">
+                        <div class="method-info blue-border">
+                            <p style="font-size: 0.875rem; font-weight: 500; color: var(--muted-foreground); margin-bottom: 0.25rem;">Tiempo estimado de cristalización</p>
+                            <p style="font-size: 1.125rem; font-weight: bold; color: var(--foreground);">3-7 días</p>
+                        </div>
+                        <div class="method-info blue-border">
+                            <p style="font-size: 0.875rem; font-weight: 500; color: var(--muted-foreground); margin-bottom: 0.25rem;">Precauciones</p>
+                            <p style="font-size: 0.875rem; color: var(--foreground);">
+                                ⚠️ Usar guantes. Evitar contacto con piel. Compuesto tóxico si se ingiere.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ferrous Sulfate -->
+                <div class="card green-card">
+                    <h3 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1.5rem;">🧪 Cristal de Sulfato Ferroso</h3>
+
+                    <div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(209, 250, 229, 0.5); border-radius: 0.75rem;">
+                        <h4 style="font-weight: bold; margin-bottom: 0.75rem;">Materiales específicos:</h4>
+                        <p style="color: var(--muted-foreground);">
+                            Agua destilada, sulfato ferroso heptahidratado, pava eléctrica, frasco de vidrio, palito de madera,
+                            hilo, balanza, guantes
+                        </p>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <h4 style="font-weight: bold; margin-bottom: 1rem;">Procedimiento:</h4>
+                        <div class="method-steps">
+                            <div class="step">
+                                <span class="step-number green-step">1</span>
+                                <span class="step-text">Usar guantes. Pesar el sulfato ferroso (cantidad a completar: ___ gramos)</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number green-step">2</span>
+                                <span class="step-text">Calentar agua destilada (volumen a completar: ___ mL) hasta 60°C aproximadamente</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number green-step">3</span>
+                                <span class="step-text">Disolver el sulfato ferroso gradualmente en el agua con agitación</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number green-step">4</span>
+                                <span class="step-text">Preparar solución sobresaturada agregando soluto hasta que deje de disolverse</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number green-step">5</span>
+                                <span class="step-text">La solución debe tener color verde azulado característico</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number green-step">6</span>
+                                <span class="step-text">Verter en frasco de vidrio limpio</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number green-step">7</span>
+                                <span class="step-text">Preparar hilo con cristal semilla o suspenderlo en la solución</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number green-step">8</span>
+                                <span class="step-text">Colocar en lugar protegido del aire (puede oxidarse a color marrón). Tapar parcialmente.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="method-footer">
+                        <div class="method-info green-border">
+                            <p style="font-size: 0.875rem; font-weight: 500; color: var(--muted-foreground); margin-bottom: 0.25rem;">Tiempo estimado de cristalización</p>
+                            <p style="font-size: 1.125rem; font-weight: bold; color: var(--foreground);">5-10 días</p>
+                        </div>
+                        <div class="method-info green-border">
+                            <p style="font-size: 0.875rem; font-weight: 500; color: var(--muted-foreground); margin-bottom: 0.25rem;">Precauciones</p>
+                            <p style="font-size: 0.875rem; color: var(--foreground);">
+                                ⚠️ Usar guantes. Se oxida fácilmente al aire. Mantener alejado de bases.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Potassium Chloride -->
+                <div class="card gray-card">
+                    <h3 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1.5rem;">⬜ Cristal de Cloruro de Potasio</h3>
+
+                    <div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(243, 244, 246, 0.5); border-radius: 0.75rem;">
+                        <h4 style="font-weight: bold; margin-bottom: 0.75rem;">Materiales específicos:</h4>
+                        <p style="color: var(--muted-foreground);">
+                            Agua destilada, cloruro de potasio, pava eléctrica, frasco de vidrio, palito de madera, hilo, balanza
+                        </p>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <h4 style="font-weight: bold; margin-bottom: 1rem;">Procedimiento:</h4>
+                        <div class="method-steps">
+                            <div class="step">
+                                <span class="step-number gray-step">1</span>
+                                <span class="step-text">Pesar el cloruro de potasio necesario (cantidad a completar: ___ gramos)</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number gray-step">2</span>
+                                <span class="step-text">Calentar agua destilada (volumen a completar: ___ mL) hasta 70-80°C</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number gray-step">3</span>
+                                <span class="step-text">Disolver el KCl en el agua caliente con agitación constante</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number gray-step">4</span>
+                                <span class="step-text">Continuar agregando soluto hasta lograr saturación y ligera sobresaturación</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number gray-step">5</span>
+                                <span class="step-text">Filtrar si es necesario para eliminar impurezas</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number gray-step">6</span>
+                                <span class="step-text">Transferir la solución al frasco de vidrio</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number gray-step">7</span>
+                                <span class="step-text">Suspender el hilo en la solución desde el palito colocado en la boca del frasco</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-number gray-step">8</span>
+                                <span class="step-text">Dejar cristalizar en ambiente fresco y estable</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="method-footer">
+                        <div class="method-info gray-border">
+                            <p style="font-size: 0.875rem; font-weight: 500; color: var(--muted-foreground); margin-bottom: 0.25rem;">Tiempo estimado de cristalización</p>
+                            <p style="font-size: 1.125rem; font-weight: bold; color: var(--foreground);">4-8 días</p>
+                        </div>
+                        <div class="method-info gray-border">
+                            <p style="font-size: 0.875rem; font-weight: 500; color: var(--muted-foreground); margin-bottom: 0.25rem;">Precauciones</p>
+                            <p style="font-size: 0.875rem; color: var(--foreground);">
+                                Evitar contaminación. Mantener limpio el área de trabajo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultados" style="background: linear-gradient(to bottom right, rgba(59, 130, 246, 0.05), transparent);">
+            <div class="section-header">
+                <i class="fas fa-file-text"></i>
+                <h2 class="section-title">Resultados</h2>
+            </div>
+
+            <div style="space-y: 2rem;">
+                <!-- Photo Gallery -->
+                <div class="card">
+                    <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 1.5rem;">Galería de Fotografías del Experimento</h3>
+                    <div class="photo-grid">
+                        <div class="photo-placeholder">
+                            <i class="fas fa-microscope"></i>
+                            <p class="label">Foto 1</p>
+                            <p class="label">Espacio para imagen</p>
+                        </div>
+                        <div class="photo-placeholder">
+                            <i class="fas fa-microscope"></i>
+                            <p class="label">Foto 2</p>
+                            <p class="label">Espacio para imagen</p>
+                        </div>
+                        <div class="photo-placeholder">
+                            <i class="fas fa-microscope"></i>
+                            <p class="label">Foto 3</p>
+                            <p class="label">Espacio para imagen</p>
+                        </div>
+                        <div class="photo-placeholder">
+                            <i class="fas fa-microscope"></i>
+                            <p class="label">Foto 4</p>
+                            <p class="label">Espacio para imagen</p>
+                        </div>
+                        <div class="photo-placeholder">
+                            <i class="fas fa-microscope"></i>
+                            <p class="label">Foto 5</p>
+                            <p class="label">Espacio para imagen</p>
+                        </div>
+                        <div class="photo-placeholder">
+                            <i class="fas fa-microscope"></i>
+                            <p class="label">Foto 6</p>
+                            <p class="label">Espacio para imagen</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Table -->
+                <div class="card" style="overflow-x: auto;">
+                    <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 1.5rem;">Tabla de Registro de Datos</h3>
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Compuesto</th>
+                                <th>Masa soluto (g)</th>
+                                <th>Volumen agua (mL)</th>
+                                <th>Concentración</th>
+                                <th>Tiempo (días)</th>
+                                <th>Observaciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: 500;">Sacarosa</td>
+                                <td>____ g</td>
+                                <td>____ mL</td>
+                                <td>____ M / ____ %</td>
+                                <td>____ días</td>
+                                <td style="font-size: 0.875rem;">(color, tamaño, pureza, forma)</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 500;">CuSO₄·5H₂O</td>
+                                <td>____ g</td>
+                                <td>____ mL</td>
+                                <td>____ M / ____ %</td>
+                                <td>____ días</td>
+                                <td style="font-size: 0.875rem;">(color, tamaño, pureza, forma)</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 500;">FeSO₄·7H₂O</td>
+                                <td>____ g</td>
+                                <td>____ mL</td>
+                                <td>____ M / ____ %</td>
+                                <td>____ días</td>
+                                <td style="font-size: 0.875rem;">(color, tamaño, pureza, forma)</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 500;">KCl</td>
+                                <td>____ g</td>
+                                <td>____ mL</td>
+                                <td>____ M / ____ %</td>
+                                <td>____ días</td>
+                                <td style="font-size: 0.875rem;">(color, tamaño, pureza, forma)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Observations -->
+                <div class="grid-2">
+                    <div class="card gradient-card">
+                        <h4 style="font-weight: bold; margin-bottom: 1rem;">Observaciones Cualitativas</h4>
+                        <div style="space-y: 0.75rem; color: var(--muted-foreground);">
+                            <p>• Color y transparencia de los cristales</p>
+                            <p>• Tamaño y forma geométrica observada</p>
+                            <p>• Presencia de impurezas o irregularidades</p>
+                            <p>• Facilidad de formación de cada cristal</p>
+                            <p>• Estabilidad de los cristales al aire</p>
+                        </div>
+                    </div>
+
+                    <div class="card gradient-card">
+                        <h4 style="font-weight: bold; margin-bottom: 1rem;">Datos Cuantitativos</h4>
+                        <div style="space-y: 0.75rem; color: var(--muted-foreground);">
+                            <p>• Masa exacta de soluto utilizado</p>
+                            <p>• Volumen de disolvente empleado</p>
+                            <p>• Concentración molar calculada</p>
+                            <p>• Tiempo exacto de cristalización</p>
+                            <p>• Masa de los cristales obtenidos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Section -->
+        <section id="analisis">
+            <div class="section-header">
+                <i class="fas fa-microscope"></i>
+                <h2 class="section-title">Análisis y Discusión</h2>
+            </div>
+
+            <div style="space-y: 2rem;">
+                <div class="card">
+                    <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 1rem;">Comparación de Características</h3>
+                    <div style="space-y: 1rem; color: var(--muted-foreground); line-height: 1.625;">
+                        <p>
+                            <strong style="color: var(--foreground);">Color:</strong> Se observaron diferencias significativas en la
+                            coloración de los cristales. El sulfato cúprico presentó un azul intenso característico debido a la
+                            presencia del ion Cu²⁺, mientras que el sulfato ferroso mostró un color verde azulado por el ion Fe²⁺.
+                            Tanto la sacarosa como el cloruro de potasio formaron cristales incoloros y transparentes.
+                        </p>
+                        <p>
+                            <strong style="color: var(--foreground);">Forma y tamaño:</strong> Los cristales presentaron geometrías
+                            distintas según su estructura molecular. El KCl formó cristales cúbicos bien definidos debido a su
+                            estructura cristalina cúbica simple. El CuSO₄ desarrolló cristales triclínicos de mayor tamaño,
+                            mientras que el FeSO₄ produjo cristales monoclínicos. La sacarosa generó cristales monoclínicos
+                            elongados.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card gradient-card">
+                    <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 1rem;">Velocidad de Cristalización</h3>
+                    <p style="color: var(--muted-foreground); line-height: 1.625; margin-bottom: 1rem;">
+                        El compuesto que cristalizó más rápidamente fue{" "}
+                        <strong style="color: var(--foreground);">[completar con observación]</strong>, probablemente debido a:
+                    </p>
+                    <div class="factor-list">
+                        <div class="factor-item">
+                            <div class="factor-check">
+                                <span>1</span>
+                            </div>
+                            <p style="color: var(--muted-foreground); line-height: 1.625;">
+                                Mayor diferencia entre la concentración de la solución sobresaturada y la solución saturada
+                            </p>
+                        </div>
+                        <div class="factor-item">
+                            <div class="factor-check">
+                                <span>2</span>
+                            </div>
+                            <p style="color: var(--muted-foreground); line-height: 1.625;">
+                                Menor energía de solvatación de los iones
+                            </p>
+                        </div>
+                        <div class="factor-item">
+                            <div class="factor-check">
+                                <span>3</span>
+                            </div>
+                            <p style="color: var(--muted-foreground); line-height: 1.625;">
+                                Mayor facilidad para formar el retículo cristalino
+                            </p>
+                        </div>
+                        <div class="factor-item">
+                            <div class="factor-check">
+                                <span>4</span>
+                            </div>
+                            <p style="color: var(--muted-foreground); line-height: 1.625;">
+                                Temperatura ambiente favorable para la precipitación
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 1rem;">Pureza de los Cristales</h3>
+                    <p style="color: var(--muted-foreground); line-height: 1.625;">
+                        El cristal más puro fue <strong style="color: var(--foreground);">[completar]</strong>, evidenciado por su
+                        transparencia, uniformidad de color, ausencia de inclusiones y caras bien definidas. La pureza depende
+                        de factores como la velocidad de cristalización (más lenta = más puro), calidad del agua destilada,
+                        ausencia de perturbaciones durante el proceso y filtración previa de impurezas.
+                    </p>
+                </div>
+
+                <div class="card blue-card">
+                    <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 1rem;">Explicación Química del Color</h3>
+                    <div style="space-y: 1rem;">
+                        <p style="color: var(--muted-foreground); line-height: 1.625;">
+                            <strong style="color: var(--foreground);">CuSO₄·5H₂O (azul):</strong> El ion Cu²⁺ tiene una configuración
+                            electrónica 3d⁹. En presencia de moléculas de agua como ligandos, se forman complejos de coordinación
+                            [Cu(H₂O)₆]²⁺. Los electrones d del cobre absorben luz en la región amarilla-naranja del espectro,
+                            reflejando luz azul.
+                        </p>
+                        <p style="color: var(--muted-foreground); line-height: 1.625;">
+                            <strong style="color: var(--foreground);">FeSO₄·7H₂O (verde azulado):</strong> El ion Fe²⁺ con configuración
+                            3d⁶ forma complejos con agua. Las transiciones electrónicas d-d en el campo de ligandos resultan en
+                            absorción que produce el color verde azulado característico.
+                        </p>
+                        <p style="color: var(--muted-foreground); line-height: 1.625;">
+                            <strong style="color: var(--foreground);">Sacarosa y KCl (incoloros):</strong> No poseen electrones de
+                            transición disponibles. La sacarosa es covalente sin electrones deslocalizados, y el KCl es iónico con
+                            iones de gases nobles (K⁺ y Cl⁻) que no absorben luz visible.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 1rem;">Factores que Influyen en el Tamaño</h3>
+                    <div class="grid-2">
+                        <div>
+                            <h4 style="font-weight: bold; margin-bottom: 0.75rem;">Favorecen cristales grandes:</h4>
+                            <div style="space-y: 0.5rem; color: var(--muted-foreground);">
+                                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                    <span style="color: var(--primary);">✓</span>
+                                    <span>Enfriamiento lento y gradual</span>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                    <span style="color: var(--primary);">✓</span>
+                                    <span>Ausencia de perturbaciones</span>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                    <span style="color: var(--primary);">✓</span>
+                                    <span>Solución ligeramente sobresaturada</span>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                    <span style="color: var(--primary);">✓</span>
+                                    <span>Cristal semilla de buena calidad</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 style="font-weight: bold; margin-bottom: 0.75rem;">Producen cristales pequeños:</h4>
+                            <div style="space-y: 0.5rem; color: var(--muted-foreground);">
+                                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                    <span style="color: var(--destructive);">✗</span>
+                                    <span>Enfriamiento rápido</span>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                    <span style="color: var(--destructive);">✗</span>
+                                    <span>Agitación durante cristalización</span>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                    <span style="color: var(--destructive);">✗</span>
+                                    <span>Solución muy sobresaturada</span>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                    <span style="color: var(--destructive);">✗</span>
+                                    <span>Presencia de impurezas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusions Section -->
+        <section id="conclusiones" style="background: linear-gradient(to bottom right, rgba(59, 130, 246, 0.1), rgba(6, 182, 212, 0.05), transparent);">
+            <div class="section-header">
+                <i class="fas fa-check-circle"></i>
+                <h2 class="section-title">Conclusiones</h2>
+            </div>
+
+            <div style="space-y: 1.5rem;">
+                <div class="card">
+                    <div class="conclusion-header">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>Aprendizajes sobre Compuestos Inorgánicos</h3>
+                    </div>
+                    <p class="conclusion-content">
+                        A través de este proyecto, logramos comprender en profundidad las propiedades distintivas de los
+                        compuestos inorgánicos cristalinos. Observamos cómo la estructura molecular y el tipo de enlace (iónico
+                        vs. covalente) determinan características como color, forma cristalina, solubilidad y conductividad. Los
+                        compuestos iónicos (CuSO₄, FeSO₄, KCl) mostraron mayor conductividad en solución acuosa y colores
+                        característicos, mientras que la sacarosa, siendo covalente, no condujo electricidad y resultó incolora.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="conclusion-header">
+                        <i class="fas fa-flask"></i>
+                        <h3>Comprensión de Solubilidad y Concentración</h3>
+                    </div>
+                    <p class="conclusion-content">
+                        El trabajo experimental nos permitió aplicar y comprender conceptos fundamentales de química de
+                        soluciones. Aprendimos a preparar soluciones saturadas y sobresaturadas, calculamos concentraciones
+                        molares y porcentuales, y observamos cómo la temperatura afecta dramáticamente la solubilidad. La
+                        cristalización ocurre cuando una solución sobresaturada libera el exceso de soluto al enfriarse, proceso
+                        que pudimos controlar y manipular para obtener cristales de diferentes tamaños y calidades.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="conclusion-header">
+                        <i class="fas fa-beaker"></i>
+                        <h3>Importancia de la Química en la Vida Cotidiana</h3>
+                    </div>
+                    <p class="conclusion-content">
+                        Este proyecto demostró que la química no es solo teoría abstracta, sino que está presente en
+                        innumerables aspectos de nuestra vida diaria. Los cristales que formamos tienen aplicaciones prácticas:
+                        el azúcar en alimentación, el sulfato cúprico como fungicida en agricultura, el sulfato ferroso como
+                        suplemento de hierro en medicina, y el cloruro de potasio en fertilizantes. Comprender la química detrás
+                        de estos materiales nos ayuda a valorar la ciencia que sustenta la tecnología moderna y los productos
+                        que usamos cada día.
+                    </p>
+                </div>
+
+                <div class="card gradient-card">
+                    <div class="conclusion-header">
+                        <i class="fas fa-bullseye"></i>
+                        <h3>Valoración del Trabajo Grupal y Experimental</h3>
+                    </div>
+                    <p class="conclusion-content">
+                        El trabajo en equipo fue fundamental para el éxito del proyecto. La colaboración nos permitió dividir
+                        tareas, compartir observaciones, resolver problemas conjuntamente y aprender unos de otros. El proceso
+                        experimental desarrolló nuestra paciencia, precisión, capacidad de observación y habilidades de registro
+                        científico. Aprendimos que la investigación científica requiere planificación, cuidado en la ejecución,
+                        atención al detalle y disposición para ajustar procedimientos cuando sea necesario. Esta experiencia
+                        práctica complementó perfectamente los conocimientos teóricos adquiridos en clase.
+                    </p>
+                </div>
+
+                <!-- Final Statement -->
+                <div class="card" style="text-align: center; border: 2px solid var(--primary); border-radius: 1rem; margin-top: 2rem;">
+                    <p style="font-size: 1.125rem; color: var(--primary); font-weight: bold; margin-bottom: 0.5rem;">Proyecto Feria de Ciencias 2025</p>
+                    <p style="color: var(--muted-foreground);">5° Año - Centro Educativo Franciscano 'Inmaculada Concepción'</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-atom"></i>
+                <span>Cristales</span>
+            </div>
+            <p class="footer-title">Elaboración y Análisis Químico de Cristales</p>
+            <p class="footer-subtitle">Centro Educativo Franciscano 'Inmaculada Concepción' - Paso del Rey</p>
+            <p class="footer-copyright">© 2025 - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            
+            mobileMenu.classList.toggle('active');
+            
+            if (mobileMenu.classList.contains('active')) {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            } else {
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            }
+        }
+
+        // Smooth scroll to section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+                
+                // Update active nav button
+                updateActiveNavButton(sectionId);
+                
+                // Close mobile menu if open
+                const mobileMenu = document.getElementById('mobile-menu');
+                const menuIcon = document.getElementById('menu-icon');
+                if (mobileMenu.classList.contains('active')) {
+                    mobileMenu.classList.remove('active');
+                    menuIcon.classList.remove('fa-times');
+                    menuIcon.classList.add('fa-bars');
+                }
+            }
+        }
+
+        // Update active navigation button
+        function updateActiveNavButton(activeSection) {
+            // Update desktop menu
+            const desktopButtons = document.querySelectorAll('.nav-button');
+            desktopButtons.forEach(button => {
+                button.classList.remove('active');
+                if (button.getAttribute('href') === '#' + activeSection) {
+                    button.classList.add('active');
+                }
+            });
+            
+            // Update mobile menu
+            const mobileButtons = document.querySelectorAll('.mobile-nav-item');
+            mobileButtons.forEach(button => {
+                button.classList.remove('active');
+                if (button.getAttribute('href') === '#' + activeSection) {
+                    button.classList.add('active');
+                }
+            });
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(section);
+            });
+        });
+
+        // Set initial active nav based on current scroll position
+        window.addEventListener('load', function() {
+            const sections = document.querySelectorAll('section[id]');
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop - 100) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            if (currentSection) {
+                updateActiveNavButton(currentSection);
+            }
+        });
+
+        // Update active nav on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop - 100) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            if (currentSection) {
+                updateActiveNavButton(currentSection);
+            }
+        });
+    </script>
+</body>
+</html>
